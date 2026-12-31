@@ -1,55 +1,64 @@
-# Projeto de OCR com AWS Textract - Bootcamp DIO
+# AWS Textract — OCR com Python
 
-Este projeto faz a extração de texto de imagens utilizando o serviço **AWS Textract** com Python.
+![AWS](https://img.shields.io/badge/AWS-Textract-FF9900?style=flat-square&logo=amazonwebservices&logoColor=white)
+![Python](https://img.shields.io/badge/Python-Boto3-3776AB?style=flat-square&logo=python&logoColor=white)
 
-## 📋 Pré-requisitos
+Laboratório desenvolvido no Bootcamp DIO para explorar a extração automatizada de texto de imagens utilizando o Amazon Textract. O projeto demonstra integração com APIs AWS e tratamento de erros em Python.
 
-1. Python 3.8+ instalado.
-2. Conta ativa na **AWS**.
-3. AWS CLI configurado com suas chaves de acesso (`aws configure`).
+## Arquitetura
 
-## 🚀 Como Executar
+```mermaid
+flowchart LR
+    A[Imagem local] --> B[Python / Boto3]
+    B --> C[Amazon Textract]
+    C --> D[Blocos de texto LINE]
+    D --> E[Saída no terminal]
+```
 
-1. Clone o repositório:
-   ```bash
-   git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
-   cd seu-repositorio
-Instale as dependências:
-bash
-pip install -r requirements.txt
-Coloque a imagem desejada no diretório do projeto (ex: lista.jpg).
+## Implementação
 
-Execute o script:
+- [codigotextract.py](codigotextract.py): leitura da imagem, chamada da API `DetectDocumentText`, filtragem dos blocos `LINE` e tratamento de falhas.
+- Região configurada no código: `us-east-1`.
 
-Bash
-python detect_text.py
+## Executar o laboratório
 
-Exemplo de Saída Esperada
-Ao processar a imagem lista.jpg, o AWS Textract retorna o texto linha por linha:
+Pré-requisitos: Python 3, conta AWS e credenciais configuradas por meio de um perfil AWS CLI ou credenciais temporárias autorizadas a executar `textract:DetectDocumentText`.
 
-Plaintext
+```bash
+git clone https://github.com/mrsoaresrocha/AWS-Textract.git
+cd AWS-Textract
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install boto3
+```
+
+Coloque uma imagem de teste chamada `lista.jpg` no diretório do projeto ou ajuste a variável `IMAGE_PATH` no script. Execute:
+
+```bash
+python codigotextract.py
+```
+
+Exemplo ilustrativo de saída:
+
+```text
+--- TEXTO EXTRAÍDO ---
 LISTA BÁSICA DE MATERIAIS ESCOLARES
 VERSÃO - 6º ANO
 1- CADERNO 10 MATÉRIAS
-2-CANETAS ESFEROGRÁFICAS (CORES VARIADAS)
-3- LÁPIS INFINITO
-...
+2- CANETAS ESFEROGRÁFICAS
+----------------------
+```
 
----
+## Segurança e custos
 
-### Resultado que o AWS Textract vai extrair da sua imagem `lista.jpg`:
-> **LISTA BÁSICA DE MATERIAIS ESCOLARES**
-> **VERSÃO - 6º ANO**
-> 1- CADERNO 10 MATÉRIAS
-> 2-CANETAS ESFEROGRÁFICAS (CORES VARIADAS)
-> 3- LÁPIS INFINITO
-> 4- BORRACHA
-> 5- KIT DE MARCA TEXTOS
-> 6- POST-IT
-> 7-ESTOJO
-> 8- FITA CORRETIVA
-> 9- COLA
-> 10-TESOURA
-> 11- CANETINHAS HIDROGRÁFICAS
-> 12- AGENDA
-> 13- MOCHILA
+- Não inclua chaves AWS ou documentos pessoais no Git.
+- Utilize permissões mínimas e imagens de teste sem dados sensíveis.
+- Chamadas ao Textract podem gerar cobranças. Consulte a tabela de preços antes de executar.
+
+## Próximos passos
+
+- Parametrizar caminho e região via CLI.
+- Exportar resultados em JSON.
+- Adicionar testes unitários com mocks do serviço AWS.
+
+**Autor:** Marcelo Rocha · [Portfólio](https://github.com/mrsoaresrocha)
